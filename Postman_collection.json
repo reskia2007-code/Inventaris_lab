@@ -1,0 +1,17 @@
+{
+  "info": { "name": "Inventaris Lab UTS - 10 Endpoint", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "base_url", "value": "http://localhost/Inventaris_Lab" }],
+  "item": [
+    { "name": "01 Login Sukses 200", "request": { "method": "POST", "url": "{{base_url}}/api/index.php?endpoint=login", "body": { "mode": "raw", "raw": "{\"username\":\"admin\",\"password\":\"password\"}", "options": { "raw": { "language": "json" } } } } },
+    { "name": "02 Login Gagal 401", "request": { "method": "POST", "url": "{{base_url}}/api/index.php?endpoint=login", "body": { "mode": "raw", "raw": "{\"username\":\"salah\",\"password\":\"salah\"}" } } },
+    { "name": "03 Get Kategori 200 SUKSES (bukti foto kamu)", "request": { "method": "GET", "url": "{{base_url}}/api/index.php?endpoint=kategori" } },
+    { "name": "04 Create Kategori 201", "request": { "method": "POST", "url": "{{base_url}}/api/index.php?endpoint=kategori", "body": { "mode": "raw", "raw": "{\"nama_kategori\":\"Alat Baru\",\"deskripsi\":\"Test\"}" } } },
+    { "name": "05 Validasi Gagal 422", "request": { "method": "POST", "url": "{{base_url}}/api/index.php?endpoint=kategori", "body": { "mode": "raw", "raw": "{}" } } },
+    { "name": "06 Get Barang 200 Join Kategori Lokasi", "request": { "method": "GET", "url": "{{base_url}}/api/index.php?endpoint=barang" } },
+    { "name": "07 Get Barang 404 Tidak Ditemukan", "request": { "method": "GET", "url": "{{base_url}}/api/index.php?endpoint=barang&id=9999" } },
+    { "name": "08 Delete Barang 204", "request": { "method": "DELETE", "url": "{{base_url}}/api/index.php?endpoint=barang/1" } },
+    { "name": "09 Mutasi 403 RBAC Tanpa Token", "request": { "method": "GET", "url": "{{base_url}}/api/index.php?endpoint=mutasi" } },
+    { "name": "10 Get Kerusakan 200", "request": { "method": "GET", "url": "{{base_url}}/api/index.php?endpoint=kerusakan" } },
+    { "name": "11 Get Mutasi 200 Dengan Token", "request": { "method": "GET", "url": "{{base_url}}/api/index.php?endpoint=mutasi", "header": [{ "key": "Authorization", "value": "Bearer dummy_jwt" }] } }
+  ]
+}
